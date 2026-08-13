@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 250 25% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 250 20% 16%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 250 20% 16%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 340 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 250 20% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 250 15% 25%;
+    --muted-foreground: 0 0% 95%;
+
+    --accent: 340 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 15% 22%;
+    --input: 250 15% 22%;
+    --ring: 340 80% 60%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 250 25% 12%;
+    --sidebar-foreground: #000;
+    --sidebar-primary: 340 80% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 20% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 250 15% 22%;
+    --sidebar-ring: 340 80% 60%;
+  }
+}
+
+.from-primary\/10 {
+  --tw-gradient-from: hsl(251, 33%, 6%) var(--tw-gradient-from-position);
+  --tw-gradient-to: hsl(210, 30%, 12%) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from 40%), var(--tw-gradient-to);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Prevent horizontal scroll on mobile */
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+}
+
+/* Custom scrollbar - Default */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Sidebar specific scrollbar - More visible */
+.sidebar-scrollable ::-webkit-scrollbar,
+.sidebar-scrollable::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scrollable ::-webkit-scrollbar-track,
+.sidebar-scrollable::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  margin: 4px 0;
+}
+
+.sidebar-scrollable ::-webkit-scrollbar-thumb,
+.sidebar-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.4);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.sidebar-scrollable ::-webkit-scrollbar-thumb:hover,
+.sidebar-scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Firefox scrollbar */
+.sidebar-scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.4) rgba(255, 255, 255, 0.08);
+}
+
+/* Ensure smooth scrolling */
+.sidebar-scrollable {
+  scroll-behavior: smooth;
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, hsl(340 80% 55%), hsl(20 90% 60%), hsl(340 70% 50%));
+}
+
+.bg-primary {
+  background-color: #524d6e;
+}
+
+.text-primary {
+  color: #fff;
+}
+
+.bg-primary\/10 {
+  background-color: #524d6e;
+}
+
+/* Animated gradient background */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient-bg {
+  background: linear-gradient(-45deg,
+      #000000,
+      #0a241e,
+      hsl(344, 72%, 11%),
+      #1a1a1a,
+      #2a174aec);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.skills-card {
+  background: linear-gradient(-45deg,
+      #191919,
+      #0f1a1a,
+      #261544);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.skills-card2 {
+  background: linear-gradient(-45deg,
+      #191919,
+      #0f1a1a,
+      #261544);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Section separator */
+.section-separator {
+  width: 30px;
+  height: 2.5px;
+  background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--primary) / 0.3));
+  border-radius: 2px;
+  margin-top: 10px;
+}
+
+@media (min-width: 640px) {
+  .section-separator {
+    width: 40px;
+    height: 3px;
+    margin-top: 12px;
+  }
+}
+
+/* Extra small screens (320px - 374px) */
+@media (max-width: 374px) {
+
+  /* Thinner scrollbar on very small screens */
+  .sidebar-scrollable ::-webkit-scrollbar,
+  .sidebar-scrollable::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  /* Reduce padding on very small screens */
+  .mac-main-window {
+    border-radius: 0 !important;
+  }
+
+  /* Ensure content is readable */
+  body {
+    font-size: 14px;
+  }
+
+  /* Smaller icon sizes */
+  .lucide {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+
+/* Small mobile (375px - 639px) */
+@media (min-width: 375px) and (max-width: 639px) {
+
+  .sidebar-scrollable ::-webkit-scrollbar,
+  .sidebar-scrollable::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mac-main-window {
+    max-width: 95vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .animated-gradient-bg {
+    background-size: 300% 300%;
+    animation: gradient-shift 12s ease infinite;
+  }
+}
+
+/* موبايل عادي (iPhone 12/13/14) - 480px وأقل */
+@media (max-width: 480px) {
+  .animated-gradient-bg {
+    background-size: 250% 250%;
+    animation: gradient-shift 10s ease infinite;
+  }
+}
+
+/* موبايل صغير (iPhone SE, Galaxy S) - 375px وأقل */
+@media (max-width: 375px) {
+  .animated-gradient-bg {
+    background-size: 220% 220%;
+    animation: gradient-shift 8s ease infinite;
+  }
+}
+
+/* Responsive utility classes */
+@layer utilities {
+  .text-responsive {
+    font-size: clamp(0.75rem, 2vw, 1rem);
+  }
+
+  .heading-responsive {
+    font-size: clamp(1.25rem, 4vw, 2.25rem);
+  }
+
+  /* Prevent text overflow on small screens */
+  .truncate-multiline {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Smooth transitions */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mac window transition */
+.mac-main-window {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Improve mobile scrolling */
+@media (max-width: 640px) {
+  .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Show scrollbar on hover for better UX */
+.sidebar-scrollable:hover::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+/* Add extra small breakpoint support for Tailwind */
+@layer utilities {
+  @media (min-width: 375px) {
+    .xs\:w-16 {
+      width: 4rem;
+    }
+
+    .xs\:w-\[18px\] {
+      width: 18px;
+    }
+
+    .xs\:h-\[18px\] {
+      height: 18px;
+    }
+
+    .xs\:p-2 {
+      padding: 0.5rem;
+    }
+
+    .xs\:px-2 {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .xs\:py-2 {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .xs\:pr-1 {
+      padding-right: 0.25rem;
+    }
+
+    .xs\:space-y-1> :not([hidden])~ :not([hidden]) {
+      margin-top: 0.25rem;
+    }
+
+    .xs\:mb-4 {
+      margin-bottom: 1rem;
+    }
+
+    .xs\:pb-4 {
+      padding-bottom: 1rem;
+    }
+  }
+}
+
+/* Hide scrollbar completely */
+.overflow-y-auto::-webkit-scrollbar {
+  display: none;
+}
+
+.overflow-y-auto {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
