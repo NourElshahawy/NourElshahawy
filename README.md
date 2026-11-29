@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:6366f1&height=190&section=header&text=Nour%20Elshahawy&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Frontend%20Developer%20%C2%B7%20React%20%26%20Next.js&descAlignY=60&descSize=20" width="100%" alt="Nour Elshahawy" />
-
-<a href="https://github.com/NourElshahawy"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=818CF8&center=true&vCenter=true&width=560&lines=Building+fast%2C+animated+websites;React+%C2%B7+Next.js+%C2%B7+RTL+%C2%B7+Arabic+%26+English;Open+to+remote+work+%E2%80%94+Gulf+%26+worldwide" alt="typing" /></a>
+<img src="./assets/banner.svg" width="100%" alt="Nour Elshahawy, Frontend Developer" />
 
 <br/>
 
@@ -61,6 +59,3 @@ I've delivered **20+ production websites** for clients and I care about clean UI
 
 I'm available for remote frontend roles and freelance projects. The quickest way to reach me is through my [portfolio](https://portofolio-iota-beryl-15.vercel.app/).
 
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,100:0f172a&height=100&section=footer" width="100%" alt="" />
-</div>
